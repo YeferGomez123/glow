@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por tu compra! | Glow Show Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-cyan: #00fff7;
+            --neon-magenta: #ff00ff;
+            --neon-yellow: #ffff00;
+            --neon-green: #39ff14;
+            --neon-orange: #ff6600;
+            --neon-pink: #ff10f0;
+            --dark-bg: #0a0a0a;
+            --dark-card: #141414;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* GRID BACKGROUND */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(0, 255, 247, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0, 255, 247, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* SCANLINES */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1),
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.1;
+        }
+
+        /* FLOATING BLOBS */
+        .floating-blob {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: floatBlob 15s ease-in-out infinite;
+            filter: blur(80px);
+            z-index: 1;
+        }
+
+        .floating-blob:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            background: var(--neon-green);
+            animation-delay: 0s;
+        }
+
+        .floating-blob:nth-child(2) {
+            bottom: 10%;
+            right: 10%;
+            background: var(--neon-cyan);
+            animation-delay: 5s;
+        }
+
+        .floating-blob:nth-child(3) {
+            top: 50%;
+            right: 30%;
+            background: var(--neon-magenta);
+            animation-delay: 10s;
+        }
+
+        @keyframes floatBlob {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1);
+            }
+            33% { 
+                transform: translate(50px, -50px) scale(1.2);
+            }
+            66% { 
+                transform: translate(-40px, 40px) scale(0.9);
+            }
+        }
+
+        /* PARTICLES */
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: particleFloat 4s ease-in-out infinite;
+        }
+
+        .particle:nth-child(4) {
+            top: 20%;
+            left: 10%;
+            background: var(--neon-yellow);
+            box-shadow: 0 0 20px var(--neon-yellow);
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(5) {
+            top: 70%;
+            left: 80%;
+            background: var(--neon-green);
+            box-shadow: 0 0 20px var(--neon-green);
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(6) {
+            top: 40%;
+            left: 75%;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(7) {
+            top: 60%;
+            left: 20%;
+            background: var(--neon-magenta);
+            box-shadow: 0 0 20px var(--neon-magenta);
+            animation-delay: 1.5s;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { 
+                transform: translateY(0) scale(1);
+                opacity: 0.7;
+            }
+            50% { 
+                transform: translateY(-40px) scale(1.5);
+                opacity: 1;
+            }
+        }
+
+        .mensaje {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 4rem 3rem;
+            border-radius: 30px;
+            border: 3px solid var(--neon-green);
+            box-shadow: 
+                0 0 50px rgba(57, 255, 20, 0.5),
+                0 0 100px rgba(57, 255, 20, 0.3),
+                inset 0 0 40px rgba(57, 255, 20, 0.05);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: popInBounce 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popInBounce {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0);
+                opacity: 1;
+            }
+        }
+
+        .mensaje::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan), var(--neon-yellow), var(--neon-green));
+            background-size: 200% 100%;
+            animation: borderFlow 3s linear infinite;
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        /* SUCCESS ICON */
+        .success-icon {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            display: inline-block;
+            animation: successPop 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.3s both;
+        }
+
+        .success-icon i {
+            color: var(--neon-green);
+            text-shadow: 
+                0 0 30px var(--neon-green),
+                0 0 60px var(--neon-green),
+                0 0 90px var(--neon-green);
+            animation: iconGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes successPop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.3) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes iconGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 30px var(--neon-green),
+                    0 0 60px var(--neon-green);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 
+                    0 0 40px var(--neon-green),
+                    0 0 80px var(--neon-green),
+                    0 0 120px var(--neon-green);
+                transform: scale(1.1);
+            }
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--neon-green);
+            text-shadow: 
+                0 0 20px var(--neon-green),
+                0 0 40px var(--neon-green),
+                0 0 60px var(--neon-green);
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 20px var(--neon-green),
+                    0 0 40px var(--neon-green);
+            }
+            50% {
+                text-shadow: 
+                    0 0 30px var(--neon-green),
+                    0 0 60px var(--neon-green),
+                    0 0 90px var(--neon-green);
+            }
+        }
+
+        .mensaje p {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-bottom: 3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            line-height: 1.8;
+        }
+
+        /* SUCCESS MESSAGE BOX */
+        .success-box {
+            background: rgba(57, 255, 20, 0.1);
+            border: 2px solid var(--neon-green);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.3);
+            animation: slideIn 1s ease-out 0.6s both;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .success-box i {
+            font-size: 2rem;
+            color: var(--neon-green);
+            text-shadow: 0 0 15px var(--neon-green);
+        }
+
+        .success-box span {
+            color: var(--neon-green);
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-shadow: 0 0 10px var(--neon-green);
+            letter-spacing: 1px;
+        }
+
+        /* BUTTON */
+        .btn-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 1.5rem 3rem;
+            background: transparent;
+            border: 3px solid var(--neon-cyan);
+            border-radius: 15px;
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            box-shadow: 0 0 30px rgba(0, 255, 247, 0.4);
+            text-shadow: 0 0 15px var(--neon-cyan);
+            position: relative;
+            overflow: hidden;
+        }
+
+        a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-cyan);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        a:hover::before {
+            left: 0;
+        }
+
+        a:hover {
+            color: var(--dark-bg);
+            text-shadow: none;
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 
+                0 0 50px rgba(0, 255, 247, 0.7),
+                0 0 100px rgba(0, 255, 247, 0.5);
+        }
+
+        a i {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        a:hover i {
+            transform: translateX(-10px);
+        }
+
+        /* SPARKLES */
+        .sparkle {
+            position: absolute;
+            font-size: 2rem;
+            animation: sparkleFloat 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .sparkle:nth-child(1) {
+            top: 8%;
+            left: 8%;
+            color: var(--neon-yellow);
+            text-shadow: 0 0 20px var(--neon-yellow);
+            animation-delay: 0s;
+        }
+
+        .sparkle:nth-child(2) {
+            top: 12%;
+            right: 12%;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px var(--neon-cyan);
+            animation-delay: 0.5s;
+        }
+
+        .sparkle:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            color: var(--neon-green);
+            text-shadow: 0 0 20px var(--neon-green);
+            animation-delay: 1s;
+        }
+
+        .sparkle:nth-child(4) {
+            bottom: 10%;
+            right: 15%;
+            color: var(--neon-magenta);
+            text-shadow: 0 0 20px var(--neon-magenta);
+            animation-delay: 1.5s;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { 
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 0.6;
+            }
+            50% { 
+                transform: translateY(-25px) scale(1.4) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        /* DIVIDER */
+        .divider {
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+            margin: 2rem auto;
+            box-shadow: 0 0 15px var(--neon-green);
+            animation: dividerGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes dividerGlow {
+            0%, 100% {
+                box-shadow: 0 0 15px var(--neon-green);
+            }
+            50% {
+                box-shadow: 0 0 30px var(--neon-green);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .mensaje {
+                padding: 3rem 2rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+
+            .mensaje p {
+                font-size: 1.2rem;
+            }
+
+            .success-icon {
+                font-size: 4.5rem;
+            }
+
+            a {
+                padding: 1.2rem 2.5rem;
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mensaje {
+                padding: 2rem 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+                letter-spacing: 1px;
+            }
+
+            .mensaje p {
+                font-size: 1rem;
+            }
+
+            .success-icon {
+                font-size: 3.5rem;
+            }
+
+            .success-box {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            a {
+                padding: 1rem 2rem;
+                font-size: 0.9rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .sparkle {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         ELEMENTOS DECORATIVOS: "floating-blob"
+         Son blobs animados de fondo que flotan usando CSS.
+    ============================================================ -->
+    <div class="floating-blob"></div>
+    <div class="floating-blob"></div>
+    <div class="floating-blob"></div>
+
+    <!-- ============================================================
+         PARTÍCULAS FLOTÁNDO EN EL FONDO PARA EFECTO PARALLAX
+    ============================================================ -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <!-- ============================================================
+         CONTENEDOR PRINCIPAL DEL MENSAJE DE ÉXITO DE PAGO
+    ============================================================ -->
+    <div class="mensaje">
+
+        <!-- PEQUEÑOS ICONOS DECORATIVOS ANIMADOS -->
+        <span class="sparkle">✨</span>
+        <span class="sparkle">💎</span>
+        <span class="sparkle">⚡</span>
+        <span class="sparkle">🌟</span>
+
+        <!-- ÍCONO PRINCIPAL DE ÉXITO -->
+        <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+
+        <!-- TÍTULO DE MENSAJE -->
+        <h2>PAGO REGISTRADO</h2>
+
+        <!-- CAJA CON MENSAJE DESTACADO -->
+        <div class="success-box">
+            <i class="fas fa-shopping-bag"></i>
+            <span>COMPRA EXITOSA</span>
+        </div>
+
+        <!-- LÍNEA DECORATIVA -->
+        <div class="divider"></div>
+
+        <!-- TEXTO DE AGRADECIMIENTO -->
+        <p>
+            Gracias por tu compra.<br>
+            Tu pedido ha sido procesado correctamente.
+        </p>
+
+        <!-- BOTÓN PARA VOLVER AL CATÁLOGO -->
+        <div class="btn-container">
+            <a href="productx.php">
+                <i class="fas fa-arrow-left"></i>
+                Volver al Catálogo
+            </a>
+        </div>
+    </div>
+
+    <script>
+        /* ================================================================
+           LIMPIAR CARRITO DESPUÉS DE UNA COMPRA EXITOSA
+           Verifica que localStorage exista (por compatibilidad)
+        ================================================================ */
+        if (typeof localStorage !== 'undefined') {
+            localStorage.removeItem('carrito');
+            localStorage.removeItem('totalCompra');
+        }
+
+        /* ================================================================
+           FUNCIÓN QUE CREA EL EFECTO DE CONFETTI
+           - Genera 50 partículas con colores aleatorios
+           - Cada una cae animada usando Web Animations API
+        ================================================================ */
+        function createConfetti() {
+            const colors = ['#39ff14', '#00fff7', '#ffff00', '#ff10f0'];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+
+                    // Crear un fragmento de confetti
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.zIndex = '9998';
+                    confetti.style.boxShadow = `0 0 15px ${confetti.style.background}`;
+
+                    document.body.appendChild(confetti);
+
+                    // Propiedades de movimiento aleatorio
+                    const duration = Math.random() * 3 + 2;
+                    const rotation = Math.random() * 360;
+                    const drift = (Math.random() - 0.5) * 200;
+
+                    // Animación de caída
+                    confetti.animate([
+                        { 
+                            transform: 'translateY(0) translateX(0) rotate(0deg)', 
+                            opacity: 1 
+                        },
+                        { 
+                            transform: `translateY(${window.innerHeight + 10}px) translateX(${drift}px) rotate(${rotation}deg)`, 
+                            opacity: 0 
+                        }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    });
+
+                    // Eliminar confetti después de la animación
+                    setTimeout(() => confetti.remove(), duration * 1000);
+
+                }, i * 50);
+            }
+        }
+
+        /* ================================================================
+           CELEBRACIÓN DE ÉXITO AL CARGAR LA PÁGINA:
+           - Activa confetti después de 300ms
+           - Efecto visual en el ícono principal
+        ================================================================ */
+        window.addEventListener('load', () => {
+            setTimeout(createConfetti, 300);
+
+            // Animación del ícono principal
+            const icon = document.querySelector('.success-icon');
+            icon.style.transform = 'scale(1.5) rotate(360deg)';
+
+            setTimeout(() => {
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            }, 600);
+        });
+
+        /* ================================================================
+           EFECTO PARALLAX SEGÚN MOVIMIENTO DEL MOUSE
+           Las partículas se mueven ligeramente dando sensación 3D
+        ================================================================ */
+        document.addEventListener('mousemove', (e) => {
+            const particles = document.querySelectorAll('.particle');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+
+            particles.forEach((particle, index) => {
+                const speed = (index + 1) * 15; // cada partícula tiene velocidad diferente
+                const x = (mouseX - 0.5) * speed;
+                const y = (mouseY - 0.5) * speed;
+                particle.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        /* ================================================================
+           EFECTO DE CARGANDO AL PRESIONAR EL BOTÓN "Volver al catálogo"
+        ================================================================ */
+        document.querySelector('a').addEventListener('click', function(e) {
+            e.preventDefault(); // evita que redireccione de inmediato
+
+            // Cambia el contenido del botón a un spinner
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> CARGANDO...';
+
+            // Después de 800ms redirige
+            setTimeout(() => {
+                window.location.href = this.href;
+            }, 800);
+        });
+
+        /* ================================================================
+           GENERADOR DE PARTÍCULAS ALEATORIAS CADA 3 SEGUNDOS
+           Como una celebración continua
+        ================================================================ */
+        setInterval(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+
+            // Colores disponibles
+            const colors = ['#39ff14', '#00fff7', '#ffff00'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+
+            // Crear partícula
+            const burst = document.createElement('div');
+            burst.style.position = 'fixed';
+            burst.style.left = x + 'px';
+            burst.style.top = y + 'px';
+            burst.style.width = '5px';
+            burst.style.height = '5px';
+            burst.style.borderRadius = '50%';
+            burst.style.background = color;
+            burst.style.boxShadow = `0 0 10px ${color}`;
+            burst.style.pointerEvents = 'none';
+            burst.style.zIndex = '1';
+
+            document.body.appendChild(burst);
+
+            // Animar expansión
+            burst.animate([
+                { transform: 'scale(0)', opacity: 1 },
+                { transform: 'scale(3)', opacity: 0 }
+            ], {
+                duration: 1000,
+                easing: 'ease-out'
+            });
+
+            // Eliminar después de animación
+            setTimeout(() => burst.remove(), 1000);
+
+        }, 3000);
+    </script>
+</body>
+</html>

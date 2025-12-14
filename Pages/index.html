@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOW RIDERS - Gear de Alto Rendimiento</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../public/css/styles.css">
+    
+    <style>
+        :root {
+            --neon-cyan: #00fff7;
+            --neon-magenta: #ff00ff;
+            --neon-yellow: #ffff00;
+            --neon-green: #39ff14;
+            --neon-orange: #ff6600;
+            --neon-blue: #0ff;
+            --dark-bg: #0a0a0a;
+            --dark-secondary: #1a1a1a;
+            --dark-card: #141414;
+            --shadow-neon: 0 0 30px rgba(0, 255, 247, 0.5);
+            --shadow-neon-hover: 0 0 50px rgba(0, 255, 247, 0.8);
+            --border-radius: 15px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* GRID BACKGROUND */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(0, 255, 247, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0, 255, 247, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* HEADER NEÓN */
+        .top-header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--neon-cyan);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 0 30px rgba(0, 255, 247, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            letter-spacing: 3px;
+            text-shadow: 
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan),
+                0 0 30px var(--neon-cyan);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .logo span {
+            color: var(--neon-magenta);
+            text-shadow: 
+                0 0 10px var(--neon-magenta),
+                0 0 20px var(--neon-magenta),
+                0 0 30px var(--neon-magenta);
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 5px var(--neon-cyan),
+                    0 0 10px var(--neon-cyan),
+                    0 0 15px var(--neon-cyan);
+            }
+            to {
+                text-shadow: 
+                    0 0 10px var(--neon-cyan),
+                    0 0 20px var(--neon-cyan),
+                    0 0 30px var(--neon-cyan),
+                    0 0 40px var(--neon-cyan);
+            }
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 10px 0;
+            transition: var(--transition);
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--neon-cyan);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .menu a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .menu a:hover::after {
+            width: 100%;
+        }
+
+        .icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .icons a {
+            color: #fff;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            padding: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-cyan);
+            background: rgba(0, 255, 247, 0.1);
+        }
+
+        .icons a:hover {
+            background: var(--neon-cyan);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px var(--neon-cyan);
+            transform: translateY(-3px);
+        }
+
+        /* HERO SECTION REVOLUCIONARIO */
+        .hero {
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 247, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                        var(--dark-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><path d="M100,500 Q250,400 400,500 T700,500 T1000,500" stroke="rgba(0,255,247,0.1)" stroke-width="2" fill="none"/><path d="M100,300 Q250,200 400,300 T700,300 T1000,300" stroke="rgba(255,0,255,0.1)" stroke-width="2" fill="none"/><path d="M100,700 Q250,600 400,700 T700,700 T1000,700" stroke="rgba(57,255,20,0.1)" stroke-width="2" fill="none"/></svg>');
+            background-size: cover;
+            opacity: 0.5;
+            animation: wave 20s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--neon-cyan);
+            text-shadow: 
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan),
+                0 0 30px var(--neon-cyan),
+                0 0 40px var(--neon-cyan);
+            letter-spacing: 5px;
+            line-height: 1.1;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px var(--neon-cyan),
+                    0 0 20px var(--neon-cyan),
+                    0 0 30px var(--neon-cyan);
+            }
+            50% {
+                text-shadow: 
+                    0 0 20px var(--neon-cyan),
+                    0 0 30px var(--neon-cyan),
+                    0 0 40px var(--neon-cyan),
+                    0 0 50px var(--neon-cyan);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: var(--neon-magenta);
+            text-shadow: 0 0 10px var(--neon-magenta);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons button {
+            background: transparent;
+            border: 3px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Rajdhani', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-buttons button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-cyan);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .hero-buttons button:hover::before {
+            left: 0;
+        }
+
+        .hero-buttons button:hover {
+            color: var(--dark-bg);
+            box-shadow: 
+                0 0 20px var(--neon-cyan),
+                0 0 40px var(--neon-cyan);
+            transform: translateY(-5px);
+        }
+
+        .hero-buttons button:nth-child(2) {
+            border-color: var(--neon-magenta);
+            color: var(--neon-magenta);
+        }
+
+        .hero-buttons button:nth-child(2)::before {
+            background: var(--neon-magenta);
+        }
+
+        .hero-buttons button:nth-child(2):hover {
+            box-shadow: 
+                0 0 20px var(--neon-magenta),
+                0 0 40px var(--neon-magenta);
+        }
+
+        /* INFO SECTION REDISEÑADA */
+        .info-seccion {
+            padding: 120px 0;
+            background: var(--dark-bg);
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            text-shadow: 
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .section-title p {
+            font-size: 1.3rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+            letter-spacing: 1px;
+        }
+
+        .info-card {
+            background: var(--dark-card);
+            border: 2px solid var(--neon-cyan);
+            border-radius: var(--border-radius);
+            padding: 50px;
+            margin-bottom: 40px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 255, 247, 0.2);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), var(--neon-cyan));
+            transition: left 0.5s;
+        }
+
+        .info-card:hover::before {
+            left: 100%;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 247, 0.4),
+                0 0 50px rgba(0, 255, 247, 0.2);
+            border-color: var(--neon-magenta);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px var(--neon-cyan);
+            line-height: 1;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .info-card h2, .info-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .info-card h2 {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        .info-card h3 {
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .info-card p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        .historia {
+            background: linear-gradient(135deg, rgba(0, 255, 247, 0.05) 0%, rgba(255, 0, 255, 0.05) 100%);
+            border-color: var(--neon-magenta);
+        }
+
+        .historia .card-icon {
+            color: var(--neon-magenta);
+            text-shadow: 0 0 20px var(--neon-magenta);
+        }
+
+        .historia h2 {
+            color: var(--neon-magenta);
+            text-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        /* MAPA SECTION */
+        .mapa-seccion {
+            padding: 120px 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                        var(--dark-secondary);
+            border-top: 2px solid var(--neon-magenta);
+            border-bottom: 2px solid var(--neon-magenta);
+        }
+
+        .mapa-contenido h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--neon-magenta);
+            text-shadow: 0 0 20px var(--neon-magenta);
+            letter-spacing: 2px;
+        }
+
+        .mapa-contenido p {
+            font-size: 1.3rem;
+            color: #bbb;
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+
+        .mapa-placeholder {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            border: 3px solid var(--neon-magenta);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .mapa-placeholder:hover {
+            box-shadow: 0 0 50px rgba(255, 0, 255, 0.5);
+            transform: scale(1.02);
+        }
+
+        .mapa-placeholder iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            filter: invert(90%) hue-rotate(180deg);
+        }
+
+        /* FLOATING ELEMENTS NEÓN */
+        .floating-element {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: floatNeon 8s ease-in-out infinite;
+            filter: blur(40px);
+        }
+
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            background: var(--neon-cyan);
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            background: var(--neon-magenta);
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 10%;
+            left: 15%;
+            background: var(--neon-green);
+            animation-delay: 4s;
+        }
+
+        @keyframes floatNeon {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-30px) scale(1.2); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu {
+                display: none;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .info-card {
+                padding: 30px;
+            }
+        }
+
+        /* SCROLL ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SCANLINES EFFECT */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1),
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- FLOATING ELEMENTS -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">GLOW <span>RIDERS</span></div>
+                <nav class="menu">
+                    <a href="#">INICIO</a>
+                    <a href="productx.php">CATÁLOGO</a>
+                    <a href="contacto.html">CONTACTO</a>
+                    <a href="reseñas.html">RESEÑAS</a>
+                    <a href="garantias-cambios.html">GARANTÍAS</a>
+                </nav>
+                <div class="icons">
+                    <a href="login.php" title="Iniciar sesión"><i class="fas fa-user"></i></a>
+                    <a href="index.php?route=carrito" title="Carrito"><i class="fas fa-shopping-cart"></i></a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1 class="hero-title">GLOW RIDERS</h1>
+            <p class="hero-subtitle">Gear de Alto Rendimiento para Motociclistas Extremos</p>
+            <div class="hero-buttons">
+                <a href="ofertas.php" style="text-decoration: none;">
+                    <button><i class="fas fa-bolt me-2"></i>OFERTAS FLASH</button>
+                </a>
+                <a href="productx.php" style="text-decoration: none;">
+                    <button><i class="fas fa-motorcycle me-2"></i>VER GEAR</button>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO SECTION -->
+    <section class="info-seccion">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>NUESTRA MISIÓN</h2>
+                <p>Equipamiento técnico de última generación para riders que desafían límites</p>
+            </div>
+
+            <!-- HISTORIA -->
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-10">
+                    <div class="info-card historia fade-in">
+                        <div class="text-center">
+                            <div class="card-icon">🏍️</div>
+                            <h2>NUESTRA HISTORIA</h2>
+                            <p>Glow Riders nació en 2022 en las calles nocturnas de Bogotá, fundada por dos pilotos profesionales, Sofía y Mateo. Frustrados por la falta de gear técnico que combinara seguridad extrema con estilo urbano, decidieron crear la revolución. Cada chaqueta, casco y protección está diseñada con tecnología aeroespacial y materiales de competición. Somos la nueva generación del motociclismo urbano.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MISIÓN Y VISIÓN -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="info-card fade-in">
+                        <div class="text-center">
+                            <div class="card-icon">⚡</div>
+                            <h3>MISIÓN</h3>
+                            <p>Proveer gear de protección certificado con tecnología reflectante neón, materiales anti-abrasión Kevlar, y diseños que maximizan visibilidad nocturna. Cada producto es testado en condiciones extremas por riders profesionales para garantizar máxima seguridad sin sacrificar estilo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="info-card fade-in">
+                        <div class="text-center">
+                            <div class="card-icon">🚀</div>
+                            <h3>VISIÓN</h3>
+                            <p>Ser la marca líder en Latinoamérica de equipamiento técnico para motociclistas, reconocida por innovación en seguridad y diseño. Aspiramos a que cada rider urbano confíe en Glow Riders como su aliado en cada ruta, día y noche.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAPA SECTION -->
+    <section class="mapa-seccion">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fade-in">📍 SHOWROOM BOGOTÁ</h2>
+                <p class="fade-in">Visita nuestro punto de venta y prueba el gear antes de comprar</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="mapa-placeholder fade-in">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31813.90019865723!2d-74.10809154457814!3d4.64084297638707!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9bd14943c13b%3A0x3de530667d9ff6b0!2sSede%20Bogot%C3%A1%20-%20Universidad%20Nacional%20de%20Colombia!5e0!3m2!1ses-419!2sco!4v1758641269650!5m2!1ses-419!2sco" 
+                               allowfullscreen="" 
+                               loading="lazy" 
+                               referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- CUSTOM SCRIPTS -->
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.top-header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(10, 10, 10, 0.98)';
+                header.style.boxShadow = '0 0 40px rgba(0, 255, 247, 0.5)';
+            } else {
+                header.style.background = 'rgba(10, 10, 10, 0.95)';
+                header.style.boxShadow = '0 0 30px rgba(0, 255, 247, 0.3)';
+            }
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelectorAll('.floating-element');
+            
+            parallax.forEach((element, index) => {
+                const speed = 0.3 + (index * 0.1);
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

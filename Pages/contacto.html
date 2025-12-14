@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacto | Glow Riders</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-cyan: #00fff7;
+            --neon-magenta: #ff00ff;
+            --neon-yellow: #ffff00;
+            --neon-green: #39ff14;
+            --neon-orange: #ff6600;
+            --dark-bg: #0a0a0a;
+            --dark-secondary: #1a1a1a;
+            --dark-card: #141414;
+            --shadow-neon: 0 0 30px rgba(0, 255, 247, 0.5);
+            --border-radius: 15px;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* GRID BACKGROUND */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, rgba(0, 255, 247, 0.03) 1px, transparent 1px),
+                linear-gradient(rgba(0, 255, 247, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ANIMATED BACKGROUND ELEMENTS */
+        .background-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatAnimation 10s ease-in-out infinite;
+            filter: blur(60px);
+            opacity: 0.3;
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            background: var(--neon-cyan);
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 250px;
+            height: 250px;
+            top: 60%;
+            right: 15%;
+            background: var(--neon-magenta);
+            animation-delay: 2s;
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            bottom: 20%;
+            left: 20%;
+            background: var(--neon-green);
+            animation-delay: 4s;
+        }
+
+        .floating-shape:nth-child(4) {
+            width: 220px;
+            height: 220px;
+            top: 30%;
+            right: 30%;
+            background: var(--neon-orange);
+            animation-delay: 1s;
+        }
+
+        @keyframes floatAnimation {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% { 
+                transform: translateY(-40px) rotate(180deg);
+            }
+        }
+
+        /* MAIN CONTAINER */
+        .formulario-contacto {
+            position: relative;
+            z-index: 10;
+            background: var(--dark-card);
+            border: 3px solid var(--neon-cyan);
+            padding: 60px 50px;
+            border-radius: var(--border-radius);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 247, 0.3),
+                inset 0 0 50px rgba(0, 255, 247, 0.05);
+            max-width: 800px;
+            width: 90%;
+            margin: 100px auto;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .formulario-contacto::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), var(--neon-cyan));
+            animation: borderSlide 3s linear infinite;
+        }
+
+        @keyframes borderSlide {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .formulario-contacto:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 0 50px rgba(0, 255, 247, 0.5),
+                inset 0 0 50px rgba(0, 255, 247, 0.1);
+            border-color: var(--neon-magenta);
+        }
+
+        /* HEADER SECTION */
+        .header-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .iconito {
+            font-size: 4rem;
+            color: var(--neon-cyan);
+            text-shadow: 
+                0 0 20px var(--neon-cyan),
+                0 0 40px var(--neon-cyan);
+            margin-bottom: 25px;
+            animation: iconPulse 2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { 
+                transform: scale(1);
+                text-shadow: 
+                    0 0 20px var(--neon-cyan),
+                    0 0 40px var(--neon-cyan);
+            }
+            50% { 
+                transform: scale(1.15);
+                text-shadow: 
+                    0 0 30px var(--neon-cyan),
+                    0 0 60px var(--neon-cyan),
+                    0 0 80px var(--neon-cyan);
+            }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--neon-cyan);
+            text-shadow: 
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan);
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--neon-magenta);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        /* FORM STYLES */
+        .form-register {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .controls {
+            width: 100%;
+            padding: 20px 25px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border: 2px solid var(--neon-cyan);
+            border-radius: var(--border-radius);
+            background: rgba(0, 255, 247, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: var(--transition);
+            outline: none;
+            font-family: 'Rajdhani', sans-serif;
+            color: #fff;
+        }
+
+        .controls::placeholder {
+            color: rgba(0, 255, 247, 0.5);
+            font-weight: 500;
+        }
+
+        .controls:focus {
+            border-color: var(--neon-magenta);
+            background: rgba(255, 0, 255, 0.1);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 247, 0.3),
+                inset 0 0 20px rgba(0, 255, 247, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .controls:hover {
+            border-color: var(--neon-magenta);
+            transform: translateY(-1px);
+        }
+
+        textarea.controls {
+            resize: none;
+            height: 150px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* SUBMIT BUTTON */
+        .botons {
+            background: transparent;
+            border: 3px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 15px;
+            font-family: 'Rajdhani', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .botons::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-cyan);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .botons:hover::before {
+            left: 0;
+        }
+
+        .botons:hover {
+            color: var(--dark-bg);
+            box-shadow: 
+                0 0 30px var(--neon-cyan),
+                0 0 50px var(--neon-cyan);
+            transform: translateY(-5px);
+        }
+
+        .botons:active {
+            transform: translateY(-2px);
+        }
+
+        /* NAVIGATION LINKS */
+        .navigation-links {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(0, 255, 247, 0.2);
+        }
+
+        .nav-link {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 15px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: var(--transition);
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 255, 247, 0.3);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .nav-separator {
+            color: rgba(0, 255, 247, 0.3);
+            margin: 0 5px;
+            font-weight: 300;
+        }
+
+        /* SUCCESS MESSAGE */
+        .success-message {
+            background: var(--dark-card);
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+
+        /* LOADING ANIMATION */
+        .loading {
+            display: none;
+            text-align: center;
+            color: var(--neon-cyan);
+            font-weight: 600;
+        }
+
+        .spinner {
+            border: 3px solid rgba(0, 255, 247, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid var(--neon-cyan);
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* DECORATIVE ELEMENTS */
+        .decorative-circle {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            opacity: 0.2;
+            filter: blur(20px);
+        }
+
+        .circle-1 {
+            top: -30px;
+            right: -30px;
+            background: var(--neon-cyan);
+        }
+
+        .circle-2 {
+            bottom: -30px;
+            left: -30px;
+            background: var(--neon-magenta);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .formulario-contacto {
+                padding: 40px 30px;
+                margin: 50px 15px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .iconito {
+                font-size: 3rem;
+            }
+
+            .controls {
+                padding: 18px 20px;
+                font-size: 1rem;
+            }
+
+            .botons {
+                padding: 18px 35px;
+                font-size: 1.1rem;
+            }
+
+            .nav-link {
+                display: block;
+                margin: 8px 0;
+            }
+
+            .nav-separator {
+                display: none;
+            }
+        }
+
+        /* FADE IN ANIMATION */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-delay {
+            animation-delay: 0.2s;
+        }
+
+        /* SCANLINES */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.1),
+                rgba(0, 0, 0, 0.1) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 
+        ANIMATED BACKGROUND 
+        Estos DIV sirven para generar figuras flotantes animadas en el fondo.
+        No tienen relación con POO. Son solo elementos visuales.
+    -->
+    <div class="background-elements">
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+    </div>
+
+    <!-- 
+        CONTENEDOR PRINCIPAL DEL FORMULARIO 
+        La clase "fade-in" permite aplicar animaciones CSS.
+    -->
+    <div class="formulario-contacto fade-in">
+
+        <!-- 
+            CÍRCULOS DECORATIVOS 
+            Únicamente efectos visuales.
+        -->
+        <div class="decorative-circle circle-1"></div>
+        <div class="decorative-circle circle-2"></div>
+
+        <!-- 
+            SECCIÓN DE ENCABEZADO 
+            Muestra el ícono, título y nombre del área de soporte.
+        -->
+        <div class="header-section fade-in-delay">
+            <div class="iconito">
+                <i class="fas fa-headset"></i>
+            </div>
+            <h1>SOPORTE TÉCNICO</h1>
+
+            <!-- Subtítulo con brillo -->
+            <div style="
+                font-size: 1.5rem; 
+                font-weight: 300; 
+                color: var(--neon-magenta); 
+                margin-bottom: 10px; 
+                text-shadow: 0 0 10px var(--neon-magenta);
+            ">
+                GLOW RIDERS
+            </div>
+        </div>
+
+        <!-- 
+            MENSAJE DE ÉXITO 
+            Se muestra cuando el formulario se envía correctamente.
+            Está oculto por defecto con CSS.
+        -->
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle me-2"></i>
+            ¡Ticket creado exitosamente! Te contactaremos en 24h.
+        </div>
+
+        <!-- 
+            MENSAJE DE CARGA 
+            Se muestra mientras se envían los datos a Formspree.
+        -->
+        <div class="loading" id="loadingMessage">
+            <div class="spinner"></div>
+            Enviando datos...
+        </div>
+
+        <!-- 
+            FORMULARIO PRINCIPAL 
+            IMPORTANTE:
+            Este formulario envía datos a Formspree (backend externo).
+            NO usa POO ya que HTML no usa clases ni objetos.
+        -->
+        <form class="form-register fade-in-delay" 
+              action="https://formspree.io/f/xldqlwye"
+              method="post"
+              id="contactForm">
+            
+            <h4>FORMULARIO DE CONTACTO</h4>
+            
+            <!-- CAMPOS DE TEXTO -->
+            <div class="input-group">
+                <input class="controls" 
+                       type="text" 
+                       name="nombre" 
+                       id="nombre" 
+                       placeholder="NOMBRE COMPLETO" 
+                       required>
+            </div>
+
+            <div class="input-group">
+                <input class="controls" 
+                       type="text" 
+                       name="apellido" 
+                       id="apellido" 
+                       placeholder="APELLIDO" 
+                       required>
+            </div>
+            
+            <div class="input-group">
+                <input class="controls" 
+                       type="email" 
+                       name="correo" 
+                       id="correo" 
+                       placeholder="EMAIL DE CONTACTO" 
+                       required>
+            </div>
+            
+            <div class="input-group">
+                <input class="controls" 
+                       type="text" 
+                       name="asunto" 
+                       id="asunto" 
+                       placeholder="ASUNTO DEL TICKET" 
+                       required>
+            </div>
+
+            <div class="input-group">
+                <textarea class="controls" 
+                         name="mensaje" 
+                         id="mensaje" 
+                         placeholder="DESCRIBE TU CONSULTA O PROBLEMA (OPCIONAL)"
+                         rows="5"></textarea>
+            </div>
+            
+            <!-- BOTÓN DE ENVÍO -->
+            <button class="botons" type="submit">
+                <i class="fas fa-paper-plane me-2"></i>
+                ENVIAR TICKET
+            </button>
+        </form>
+
+        <!-- 
+            ENLACES DE NAVEGACIÓN 
+            Solo redirigen a otras páginas.
+        -->
+        <div class="navigation-links fade-in-delay">
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-home me-1"></i>
+                INICIO
+            </a>
+            <span class="nav-separator">|</span>
+
+            <a href="reseñas.html" class="nav-link">
+                <i class="fas fa-star me-1"></i>
+                RESEÑAS
+            </a>
+            <span class="nav-separator">|</span>
+
+            <a href="gracias.html" class="nav-link">
+                <i class="fas fa-motorcycle me-1"></i>
+                CATÁLOGO
+            </a>
+        </div>
+    </div>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 
+        SCRIPT PERSONALIZADO
+        Aquí comienza el JavaScript. 
+        ACLARACIÓN IMPORTANTE:
+        ⚠️ ESTE SCRIPT NO TIENE POO
+        Se basa en funciones y eventos DOM, no en clases ni objetos.
+    -->
+    
+    <script>
+
+        /*
+            MANEJO DEL ENVÍO DEL FORMULARIO
+
+            — Evita el refresco de la página (preventDefault)
+            — Muestra animación de cargando
+            — Envía datos a Formspree (API externa)
+        */
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita recargar la página
+
+            const loadingMessage = document.getElementById('loadingMessage');
+            const successMessage = document.getElementById('successMessage');
+            const submitButton = document.querySelector('.botons');
+            
+            // Mostrar mensaje de carga
+            loadingMessage.style.display = 'block';
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>PROCESANDO...';
+            
+            const formData = new FormData(this);
+            
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+
+                    // Ocultar carga y mostrar éxito
+                    loadingMessage.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    this.reset(); // Limpia el formulario
+                    
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = '<i class="fas fa-paper-plane me-2"></i>ENVIAR TICKET';
+
+                    // Oculta el mensaje luego de 5 segundos
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                    
+                } else {
+                    throw new Error('Error en el envío');
+                }
+            })
+            .catch(error => {
+                loadingMessage.style.display = 'none';
+                alert('Error al enviar. Intenta nuevamente.');
+                
+                submitButton.disabled = false;
+                submitButton.innerHTML = '<i class="fas fa-paper-plane me-2"></i>ENVIAR TICKET';
+            });
+        });
+
+        /*
+            EFECTO DE ANIMACIÓN EN LOS INPUTS
+            Agrega una clase visual cuando el usuario hace focus.
+        */
+        document.querySelectorAll('.controls').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+
+        /*
+            EFECTO PARALLAX
+            Las figuras flotantes se mueven al hacer scroll.
+        */
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.floating-shape');
+            
+            shapes.forEach((shape, index) => {
+                const speed = 0.3 + (index * 0.1);
+                shape.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        /*
+            ANIMACIONES ESCALONADAS EN LOS INPUTS
+            Cada campo aparece con un pequeño retraso visual (stagger)
+        */
+        document.querySelectorAll('.input-group').forEach((group, index) => {
+            group.style.animationDelay = `${0.3 + (index * 0.1)}s`;
+            group.classList.add('fade-in');
+        });
+    </script>
+
+</body>
+</html>

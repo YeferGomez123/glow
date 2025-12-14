@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Gracias por tu reseña! | Glow Show Up</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --neon-cyan: #00fff7;
+      --neon-magenta: #ff00ff;
+      --neon-yellow: #ffff00;
+      --neon-green: #39ff14;
+      --neon-orange: #ff6600;
+      --neon-pink: #ff10f0;
+      --dark-bg: #0a0a0a;
+      --dark-card: #141414;
+      --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--dark-bg);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* GRID BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(90deg, rgba(0, 255, 247, 0.03) 1px, transparent 1px),
+        linear-gradient(rgba(0, 255, 247, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* SCANLINES */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(0, 0, 0, 0.1) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.1;
+    }
+
+    /* FLOATING PARTICLES */
+    .particle {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) {
+      top: 20%;
+      left: 10%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 20px var(--neon-cyan);
+      animation-delay: 0s;
+      animation-duration: 3s;
+    }
+
+    .particle:nth-child(2) {
+      top: 60%;
+      left: 80%;
+      background: var(--neon-magenta);
+      box-shadow: 0 0 20px var(--neon-magenta);
+      animation-delay: 1s;
+      animation-duration: 4s;
+    }
+
+    .particle:nth-child(3) {
+      top: 40%;
+      left: 30%;
+      background: var(--neon-green);
+      box-shadow: 0 0 20px var(--neon-green);
+      animation-delay: 2s;
+      animation-duration: 3.5s;
+    }
+
+    .particle:nth-child(4) {
+      top: 70%;
+      left: 60%;
+      background: var(--neon-yellow);
+      box-shadow: 0 0 20px var(--neon-yellow);
+      animation-delay: 0.5s;
+      animation-duration: 4.5s;
+    }
+
+    .particle:nth-child(5) {
+      top: 30%;
+      left: 70%;
+      background: var(--neon-pink);
+      box-shadow: 0 0 20px var(--neon-pink);
+      animation-delay: 1.5s;
+      animation-duration: 3.8s;
+    }
+
+    @keyframes float {
+      0%, 100% { 
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+      }
+      50% { 
+        transform: translateY(-30px) scale(1.5);
+        opacity: 1;
+      }
+    }
+
+    /* FLOATING BLOBS */
+    .floating-blob {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      opacity: 0.15;
+      animation: floatBlob 15s ease-in-out infinite;
+      filter: blur(80px);
+      z-index: 1;
+    }
+
+    .floating-blob:nth-child(6) {
+      top: 10%;
+      left: 5%;
+      background: var(--neon-cyan);
+      animation-delay: 0s;
+    }
+
+    .floating-blob:nth-child(7) {
+      bottom: 10%;
+      right: 10%;
+      background: var(--neon-magenta);
+      animation-delay: 5s;
+    }
+
+    .floating-blob:nth-child(8) {
+      top: 50%;
+      right: 30%;
+      background: var(--neon-green);
+      animation-delay: 10s;
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { 
+        transform: translate(0, 0) scale(1);
+      }
+      33% { 
+        transform: translate(50px, -50px) scale(1.2);
+      }
+      66% { 
+        transform: translate(-40px, 40px) scale(0.9);
+      }
+    }
+
+    .thankyou-container {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 4rem 3rem;
+      border-radius: 30px;
+      border: 3px solid var(--neon-cyan);
+      box-shadow: 
+        0 0 50px rgba(0, 255, 247, 0.5),
+        0 0 100px rgba(0, 255, 247, 0.3),
+        inset 0 0 40px rgba(0, 255, 247, 0.05);
+      text-align: center;
+      max-width: 700px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+      animation: popIn 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .thankyou-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), var(--neon-green), var(--neon-cyan));
+      background-size: 200% 100%;
+      animation: borderFlow 3s linear infinite;
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    @keyframes popIn {
+      0% { 
+        transform: scale(0.3) rotate(-10deg);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.05) rotate(2deg);
+      }
+      100% { 
+        transform: scale(1) rotate(0);
+        opacity: 1;
+      }
+    }
+
+    .thankyou-container h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--neon-cyan);
+      text-shadow: 
+        0 0 20px var(--neon-cyan),
+        0 0 40px var(--neon-cyan),
+        0 0 60px var(--neon-cyan);
+      margin-bottom: 2rem;
+      letter-spacing: 5px;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        text-shadow: 
+          0 0 20px var(--neon-cyan),
+          0 0 40px var(--neon-cyan);
+      }
+      50% {
+        text-shadow: 
+          0 0 30px var(--neon-cyan),
+          0 0 60px var(--neon-cyan),
+          0 0 90px var(--neon-cyan);
+      }
+    }
+
+    .thankyou-container p {
+      font-size: 1.5rem;
+      color: #ccc;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .glow-icon-container {
+      margin: 3rem 0;
+      position: relative;
+    }
+
+    .glow-heart {
+      font-size: 5rem;
+      display: inline-block;
+      animation: heartBeat 2s infinite, rotate360 10s linear infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    .glow-heart .heart {
+      color: var(--neon-magenta);
+      text-shadow: 
+        0 0 30px var(--neon-magenta),
+        0 0 60px var(--neon-magenta),
+        0 0 90px var(--neon-magenta);
+      display: inline-block;
+      animation: colorShift 3s infinite;
+    }
+
+    @keyframes colorShift {
+      0%, 100% {
+        color: var(--neon-magenta);
+        text-shadow: 
+          0 0 30px var(--neon-magenta),
+          0 0 60px var(--neon-magenta);
+      }
+      33% {
+        color: var(--neon-cyan);
+        text-shadow: 
+          0 0 30px var(--neon-cyan),
+          0 0 60px var(--neon-cyan);
+      }
+      66% {
+        color: var(--neon-green);
+        text-shadow: 
+          0 0 30px var(--neon-green),
+          0 0 60px var(--neon-green);
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 2rem;
+      animation: sparkleFloat 3s ease-in-out infinite;
+    }
+
+    .sparkle:nth-child(1) {
+      top: 0;
+      left: 20%;
+      color: var(--neon-yellow);
+      text-shadow: 0 0 20px var(--neon-yellow);
+      animation-delay: 0s;
+    }
+
+    .sparkle:nth-child(2) {
+      top: 20%;
+      right: 20%;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 20px var(--neon-cyan);
+      animation-delay: 0.5s;
+    }
+
+    .sparkle:nth-child(3) {
+      bottom: 0;
+      left: 30%;
+      color: var(--neon-green);
+      text-shadow: 0 0 20px var(--neon-green);
+      animation-delay: 1s;
+    }
+
+    .sparkle:nth-child(4) {
+      bottom: 20%;
+      right: 30%;
+      color: var(--neon-pink);
+      text-shadow: 0 0 20px var(--neon-pink);
+      animation-delay: 1.5s;
+    }
+
+    @keyframes sparkleFloat {
+      0%, 100% { 
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+      }
+      50% { 
+        transform: translateY(-20px) scale(1.3);
+        opacity: 1;
+      }
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { 
+        transform: scale(1);
+      }
+      10%, 30% { 
+        transform: scale(1.15);
+      }
+      20%, 40% { 
+        transform: scale(1);
+      }
+    }
+
+    @keyframes rotate360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      padding: 1.5rem 3rem;
+      border-radius: 50px;
+      background: transparent;
+      border: 3px solid var(--neon-magenta);
+      color: var(--neon-magenta);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.2rem;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: var(--transition);
+      box-shadow: 0 0 30px rgba(255, 0, 255, 0.4);
+      text-shadow: 0 0 15px var(--neon-magenta);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .back-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--neon-magenta);
+      transition: left 0.5s;
+      z-index: -1;
+    }
+
+    .back-btn:hover::before {
+      left: 0;
+    }
+
+    .back-btn:hover {
+      color: var(--dark-bg);
+      text-shadow: none;
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 
+        0 0 50px rgba(255, 0, 255, 0.7),
+        0 0 100px rgba(255, 0, 255, 0.5);
+    }
+
+    .back-btn i {
+      font-size: 1.5rem;
+      transition: transform 0.3s;
+    }
+
+    .back-btn:hover i {
+      transform: translateX(-10px);
+    }
+
+    .success-message {
+      background: rgba(57, 255, 20, 0.1);
+      border: 2px solid var(--neon-green);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      color: var(--neon-green);
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 0 30px rgba(57, 255, 20, 0.3);
+      animation: slideIn 1s ease-out 0.5s both;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .thankyou-container {
+        padding: 3rem 2rem;
+      }
+
+      .thankyou-container h1 {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+      }
+
+      .thankyou-container p {
+        font-size: 1.2rem;
+      }
+
+      .glow-heart {
+        font-size: 4rem;
+      }
+
+      .back-btn {
+        padding: 1.2rem 2.5rem;
+        font-size: 1rem;
+        letter-spacing: 2px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .thankyou-container {
+        padding: 2rem 1.5rem;
+      }
+
+      .thankyou-container h1 {
+        font-size: 2rem;
+        letter-spacing: 1px;
+      }
+
+      .thankyou-container p {
+        font-size: 1rem;
+      }
+
+      .glow-heart {
+        font-size: 3rem;
+      }
+
+      .sparkle {
+        font-size: 1.5rem;
+      }
+
+      .back-btn {
+        padding: 1rem 2rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================
+       PARTÍCULAS DECORATIVAS
+       (efecto visual animado)
+  ============================= -->
+  <!-- Cada div representa una partícula flotante -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <!-- ============================
+       FORMAS FLOTANTES (BLOBS)
+       Efecto decorativo dinámico
+  ============================= -->
+  <div class="floating-blob"></div>
+  <div class="floating-blob"></div>
+  <div class="floating-blob"></div>
+
+  <!-- ============================
+       CONTENEDOR PRINCIPAL
+       MENSAJE DE "GRACIAS"
+  ============================= -->
+  <div class="thankyou-container">
+
+    <!-- Título principal -->
+    <h1>¡GRACIAS!</h1>
+
+    <!-- Subtítulo -->
+    <p>Tu opinión hace brillar aún más a <strong>Glow Show Up</strong></p>
+
+    <!-- Cuadro de mensaje exitoso -->
+    <div class="success-message">
+      <i class="fas fa-check-circle"></i> <!-- Icono de éxito -->
+      Tu reseña ha sido enviada exitosamente
+    </div>
+
+    <!-- CONTENEDOR DE ANIMACIONES DECORATIVAS -->
+    <div class="glow-icon-container">
+
+      <!-- Iconos animados tipo "sparkles" -->
+      <span class="sparkle">✨</span>
+      <span class="sparkle">💎</span>
+      <span class="sparkle">⚡</span>
+      <span class="sparkle">🌟</span>
+
+      <!-- Corazón con efecto glow -->
+      <div class="glow-heart">
+        <span class="heart">💖</span>
+      </div>
+    </div>
+
+    <!-- BOTÓN PARA VOLVER A INICIO -->
+    <a href="index.html" class="back-btn">
+      <i class="fas fa-arrow-left"></i>
+      Volver al inicio
+    </a>
+  </div>
+
+  <!-- ============================
+       SCRIPT: EFECTOS JAVASCRIPT
+  ============================= -->
+  <script>
+
+    /* --------------------------------------------------------------------
+       EFECTO PARALLAX PARA PARTÍCULAS
+       Se mueven según la posición del mouse
+    -------------------------------------------------------------------- */
+    document.addEventListener('mousemove', (e) => {
+
+      // Obtiene todas las partículas del DOM
+      const particles = document.querySelectorAll('.particle');
+
+      // Posición del mouse respecto al tamaño de la ventana
+      const mouseX = e.clientX / window.innerWidth;
+      const mouseY = e.clientY / window.innerHeight;
+
+      // Recorre cada partícula
+      particles.forEach((particle, index) => {
+
+        // Velocidad basada en la posición del elemento
+        const speed = (index + 1) * 20;
+
+        // Cálculo de desplazamiento
+        const x = (mouseX - 0.5) * speed;
+        const y = (mouseY - 0.5) * speed;
+
+        // Aplica transformación
+        particle.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    });
+
+    /* --------------------------------------------------------------------
+       EFECTO CONFETTI AL CARGAR LA PÁGINA
+       Crea pequeñas partículas que caen y desaparecen
+    -------------------------------------------------------------------- */
+    function createConfetti() {
+
+      // Colección de colores para los puntos
+      const colors = ['#00fff7', '#ff00ff', '#39ff14', '#ffff00', '#ff10f0'];
+
+      // Genera 30 confettis con un pequeño retraso entre cada uno
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+
+          // Crea un elemento div
+          const confetti = document.createElement('div');
+
+          // Estilos base del confetti
+          confetti.style.position = 'fixed';
+          confetti.style.width = '10px';
+          confetti.style.height = '10px';
+
+          // Color aleatorio de la lista
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+          // Ubicación horizontal aleatoria
+          confetti.style.left = Math.random() * 100 + '%';
+
+          // Comienza por encima de la pantalla
+          confetti.style.top = '-10px';
+
+          // Forma circular
+          confetti.style.borderRadius = '50%';
+
+          // Evitar interacción del mouse
+          confetti.style.pointerEvents = 'none';
+
+          // Dejarlo por detrás de otros elementos
+          confetti.style.zIndex = '9998';
+
+          // Efecto glow
+          confetti.style.boxShadow = `0 0 10px ${confetti.style.background}`;
+
+          // Agrega el confetti al body
+          document.body.appendChild(confetti);
+
+          // Duración aleatoria
+          const duration = Math.random() * 3 + 2;
+
+          // Rotación aleatoria
+          const rotation = Math.random() * 360;
+
+          // Animación del confetti usando Web Animations API
+          confetti.animate([
+            { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+            { transform: `translateY(${window.innerHeight + 10}px) rotate(${rotation}deg)`, opacity: 0 }
+          ], {
+            duration: duration * 1000,
+            easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+          });
+
+          // Elimina el confetti cuando termina su animación
+          setTimeout(() => confetti.remove(), duration * 1000);
+
+        }, i * 100);
+      }
+    }
+
+    // Ejecuta el confetti 500ms después de cargar la página
+    window.addEventListener('load', () => {
+      setTimeout(createConfetti, 500);
+    });
+
+    /* --------------------------------------------------------------------
+       ANIMACIÓN DEL BOTÓN "VOLVER"
+       Muestra spinner de carga antes de redireccionar
+    -------------------------------------------------------------------- */
+    document.querySelector('.back-btn').addEventListener('click', function(e) {
+
+      e.preventDefault(); // Evita la redirección inmediata
+
+      // Cambia el texto a un spinner animado
+      this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> CARGANDO...';
+
+      // Espera un momento antes de redirigir
+      setTimeout(() => {
+        window.location.href = this.href;
+      }, 800);
+    });
+
+  </script>
+</body>
+</html>
